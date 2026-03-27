@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Enter to do List</h2>
+    <button id="add">add item</button>
+
+    <input type="text" id="input" />
+    <ol id="list"></ol>
+
+    <script>
+      const button = document.getElementById("add");
+
+      button.addEventListener("click", () => {
+        let todo = [];
+        let input = document.getElementById("input");
+        inputValue = input.value;
+        let li = document.createElement("li");
+        // li.textContent = inputValue;
+        let span = document.createElement("span");
+        span.textContent = inputValue;
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delet";
+        deleteBtn.addEventListener("click", () => {
+          li.remove();
+        });
+
+        todo.push(inputValue);
+        const list = document.getElementById("list");
+        li.appendChild(span);
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>
